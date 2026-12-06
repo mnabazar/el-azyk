@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#147a45">
+<title>ЭЛ АЗЫК — Онлайн магазин</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">Э</span><span>ЭЛ АЗЫК<small>ОНЛАЙН МАГАЗИН</small></span></a>
+  <div class="header-actions">
+    <select id="language" aria-label="Language">
+      <option value="ky">Кыргызча</option><option value="ru">Русский</option><option value="uz">O‘zbekcha</option>
+    </select>
+    <button class="icon-btn" id="cartOpen">🛒 <span id="cartCount">0</span></button>
+    <button class="admin-link" id="adminOpen">⚙ <span data-i18n="admin">Админ</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow" data-i18n="fresh">КҮНДӨЛҮК ЖАҢЫ ЖАНА САПАТТУУ</span>
+    <h1 data-i18n="heroTitle">Керектүү азыктын баары — бир жерде!</h1>
+    <p data-i18n="heroText">Сүйүктүү товарларыңызды тандаңыз. Биз сизге жеткирип беребиз.</p>
+    <a class="primary-btn" href="#catalog" data-i18n="shopNow">Азыр сатып алуу</a>
+  </div>
+  <div class="hero-art" aria-hidden="true"><div class="basket">🧺</div><span class="leaf leaf1">✦</span><span class="leaf leaf2">✦</span></div>
+</section>
+
+<main>
+  <div class="benefits">
+    <div>🚚 <span><b data-i18n="deliveryBenefit">Ыңгайлуу жеткирүү</b><small data-i18n="deliverySub">Эшигиңизге чейин</small></span></div>
+    <div>🥬 <span><b data-i18n="quality">Сапаттуу товарлар</b><small data-i18n="qualitySub">Күн сайын тандалган</small></span></div>
+    <div>💚 <span><b data-i18n="easyOrder">Оңой заказ</b><small data-i18n="easySub">Бир нече кадамда</small></span></div>
+  </div>
+
+  <section id="catalog" class="catalog-section">
+    <div class="section-head"><div><span class="eyebrow" data-i18n="catalogLabel">БИЗДИН ТОВАРЛАР</span><h2 data-i18n="catalog">Каталог</h2></div>
+      <input id="search" type="search" placeholder="Товар издөө..." data-i18n-placeholder="search">
+    </div>
+    <nav id="categories" class="categories"></nav>
+    <div id="products" class="products"></div>
+  </section>
+</main>
+
+<footer><div class="brand footer-brand"><span class="brand-mark">Э</span><span>ЭЛ АЗЫК<small>ОНЛАЙН МАГАЗИН</small></span></div><p data-i18n="footer">Жакшы азык — жакшы күн!</p><small>© 2026 ЭЛ АЗЫК</small></footer>
+
+<div class="overlay" id="cartOverlay">
+  <aside class="drawer">
+    <div class="drawer-head"><h2 data-i18n="yourCart">Сиздин себетиңиз</h2><button class="close" data-close="cartOverlay">×</button></div>
+    <div id="cartItems"></div>
+    <div class="cart-bottom">
+      <div id="deliveryMessage" class="delivery-message"></div>
+      <div class="total-line"><span data-i18n="total">Жалпы сумма</span><b id="cartTotal">0 сом</b></div>
+      <button id="checkoutOpen" class="primary-btn full" data-i18n="checkout">Заказ берүү</button>
+    </div>
+  </aside>
+</div>
+
+<div class="overlay" id="checkoutOverlay">
+  <section class="modal">
+    <div class="drawer-head"><h2 data-i18n="checkoutTitle">Заказды тариздөө</h2><button class="close" data-close="checkoutOverlay">×</button></div>
+    <form id="checkoutForm">
+      <label><span data-i18n="fullName">Атыңыз</span><input required name="name" autocomplete="name"></label>
+      <label><span data-i18n="phone">Телефон</span><input required name="phone" type="tel" placeholder="+996 ___ ___ ___" autocomplete="tel"></label>
+      <label><span data-i18n="address">Жеткирүү дареги</span><textarea required name="address" rows="2"></textarea></label>
+      <label><span data-i18n="comment">Кошумча маалымат</span><textarea name="comment" rows="2"></textarea></label>
+      <div class="total-line"><span data-i18n="total">Жалпы сумма</span><b id="checkoutTotal">0 сом</b></div>
+      <button class="primary-btn full" type="submit" data-i18n="confirmOrder">Заказды ырастоо</button>
+      <p class="fine-print" data-i18n="demoNote">Бул демо версия: заказ ушул браузерде гана сакталат.</p>
+    </form>
+  </section>
+</div>
+
+<div class="overlay" id="adminOverlay">
+  <section class="modal admin-modal">
+    <div class="drawer-head"><h2 data-i18n="adminPanel">Администратор панели</h2><div style="display:flex;gap:8px;align-items:center"><button id="adminLogout" class="close" type="button" title="Чиқиш" style="width:auto;padding:0 12px;font-size:13px;border-radius:10px">Чиқиш</button><button class="close" data-close="adminOverlay">×</button></div></div>
+    <div class="admin-tabs"><button class="tab active" data-tab="manage" data-i18n="productsTab">Товарлар</button><button class="tab" data-tab="settings" data-i18n="settingsTab">Жөндөөлөр</button><button class="tab" data-tab="orders" data-i18n="ordersTab">Заказдар</button></div>
+    <div id="tab-manage" class="tab-content">
+      <form id="productForm" class="admin-form">
+        <input type="hidden" name="id">
+        <label><span data-i18n="productName">Товардын аты</span><input required name="name"></label>
+        <label><span data-i18n="price">Баасы (сом)</span><input required name="price" type="number" min="0" step="1"></label>
+        <label><span data-i18n="category">Категория</span><select name="category"><option value="food">Азык-түлүк</option><option value="drinks">Суусундуктар</option><option value="dairy">Сүт азыктары</option><option value="household">Үй-тиричилик</option></select></label>
+        <label><span>Товар расмини компьютердан танланг</span><input name="imageFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <div id="imagePreview" class="fine-print" style="margin:6px 0 12px">Расм танланмаган</div>
+        <label><span data-i18n="image">Сүрөт URL (кааласаңыз)</span><input name="image" placeholder="https://..."></label>
+        <button class="primary-btn full" type="submit" data-i18n="saveProduct">Товарды сактоо</button>
+      </form>
+      <div id="adminProductList" class="admin-list"></div>
+    </div>
+    <div id="tab-settings" class="tab-content hidden">
+      <label><span data-i18n="freeFrom">Канча сомдон баштап доставка бекер?</span><input id="freeDelivery" type="number" min="0" step="1"></label>
+      <label><span data-i18n="deliveryFee">Доставка акысы (сом)</span><input id="deliveryFee" type="number" min="0" step="1"></label>
+      <button id="saveSettings" class="primary-btn full" data-i18n="saveSettings">Жөндөөнү сактоо</button>
+      <p class="fine-print" data-i18n="settingsNote">Баштапкы чектер мисал катары коюлган. Өзүңүздүн бааңызды киргизиңиз.</p>
+    </div>
+    <div id="tab-orders" class="tab-content hidden"><div id="ordersList"></div></div>
+  </section>
+</div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
