@@ -92,3 +92,25 @@
   object-fit: contain !important;
   object-position: center !important;
 }
+
+/* EL AZYK — rasmlarni to'liq ko'rsatish */
+.product-img {
+  height: 220px !important;
+  min-height: 220px !important;
+  overflow: visible !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.product-img img {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 210px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  padding: 0 !important;
+}
+
