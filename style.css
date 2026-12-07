@@ -29,3 +29,24 @@
   object-fit: contain !important;
   object-position: center;
 }
+
+/* EL AZYK — расмларни тўлиқ кўрсатиш */
+.product-image {
+  height: 180px !important;
+  min-height: 180px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+}
+
+.product-image img,
+.product-card img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  display: block !important;
+}
