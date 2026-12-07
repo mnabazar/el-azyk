@@ -71,3 +71,24 @@
   object-fit: contain !important;
   object-position: center !important;
 }
+
+/* EL AZYK — mahsulot rasmlarini to'liq ko'rsatish */
+.product .product-image {
+  width: 100% !important;
+  height: 180px !important;
+  min-height: 180px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+}
+
+.product .product-image img {
+  display: block !important;
+  width: 100% !important;
+  height: 180px !important;
+  max-width: 100% !important;
+  max-height: 180px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
